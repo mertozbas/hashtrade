@@ -136,6 +136,7 @@ For the curious ones:
 - `use_ccxt` — Talks to 100+ exchanges (Bybit, Binance, OKX, Kraken...)
 - `history` — Its memory. Trades, notes, signals, all persisted.
 - `interface` — Changes the UI, themes, renders custom widgets
+- `coin_buzz` — Optional: was a coin talked about more than usual? Daily mentions and sentiment from the [AssetFeed API](https://assetfeed.com/market-data/api?utm_source=github&utm_medium=pr&utm_campaign=integrations&utm_content=hashtrade), added when `ASSETFEED_API_KEY` is set
 
 **Architecture:**
 ```

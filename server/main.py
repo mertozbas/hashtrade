@@ -25,6 +25,7 @@ import websockets
 from strands import Agent, tool
 
 # Import tools
+from .tools.assetfeed import coin_buzz
 from .tools.history import history
 from .tools.use_ccxt import use_ccxt
 from .tools.interface import interface
@@ -496,6 +497,18 @@ YOU ARE AUTHORIZED TO:
 - Be disciplined - follow your rules
 - Learn from past trades in your memory
 """
+    tools = [use_ccxt, history, interface]
+
+    # Optional crowd-talk tool, only when an AssetFeed key is configured
+    if os.getenv("ASSETFEED_API_KEY"):
+        tools.append(coin_buzz)
+        system_prompt += """
+## Crowd Talk:
+**coin_buzz** - coin_buzz(coin="BTC") tells whether a coin was talked about more than usual
+on the latest day with data, plus a 0-100 sentiment reading. The data is daily and late:
+use it as context, never as the only reason to trade.
+"""
+
     # Add custom prompt from environment or file
     custom_prompt = ""
     custom_prompt_env = os.getenv("DASH_CUSTOM_PROMPT", "")
@@ -559,7 +572,7 @@ YOU ARE AUTHORIZED TO:
 
     return Agent(
         model=model,
-        tools=[use_ccxt, history, interface],
+        tools=tools,
         system_prompt=full_prompt,
     )
 
